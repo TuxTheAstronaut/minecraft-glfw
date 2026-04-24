@@ -1060,7 +1060,11 @@ static GLFWbool createNativeSurface(_GLFWwindow* window,
     window->wl.height = wndconfig->height;
     window->wl.fbWidth = wndconfig->width;
     window->wl.fbHeight = wndconfig->height;
-    window->wl.appId = _glfw_strdup(wndconfig->wl.appId);
+
+    if (wndconfig->wl.appId[0] != '\0')
+        window->wl.appId = _glfw_strdup(wndconfig->wl.appId);
+    else
+        window->wl.appId = _glfw_strdup("com.mojang.minecraft");
 
     window->wl.bufferScale = 1;
     window->wl.scalingNumerator = 120;
